@@ -1,0 +1,5 @@
+{
+    "editor.fontFamily": "'Fira Code', 'Droid Sans Mono', 'monospace', monospace",
+    "editor.fontLigatures": true,
+    "terminal.integrated.fontFamily": "'Fira Code'"
+}

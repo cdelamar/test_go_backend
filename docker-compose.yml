@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  # Database
+  db:
+    image: postgres:15
+    container_name: hypertube_db
+    environment:
+      POSTGRES_USER: ${DB_USER:-hypertube}
+      POSTGRES_PASSWORD: ${DB_PASS:-hypertube_secret}
+      POSTGRES_DB: ${DB_NAME:-hypertube_db}
+    ports:
+      - "8081:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  # Go App
+  app:
+    build: ./backend
+    container_name: hypertube_app
+    ports:
+      - "8082:8082"
+    environment:
+      - DB_HOST=db
+      - DB_USER=${DB_USER:-hypertube}
+      - DB_PASS=${DB_PASS:-hypertube_secret}
+      - DB_NAME=${DB_NAME:-hypertube_db}
+    depends_on:
+      - db
+    volumes:
+      - .:/app
+      - ./data/movies:/app/data/movies
+
+volumes:
+  db_data:

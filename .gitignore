@@ -1,0 +1,36 @@
+# Secrets & Environment Variables
+.env
+backend/.env
+*.env
+
+# Go Binaries & Build Artifacts
+backend/server
+backend/hypertube-backend
+backend/main
+*.exe
+*.test
+*.out
+
+# Dependencies
+backend/vendor/
+node_modules/
+
+# Docker Data & Volumes
+data/
+postgres_data/
+
+# IDE & System Files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Temporary Files
+tmp/
+temp/
